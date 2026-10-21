@@ -339,16 +339,16 @@ The notebook `Ecom_data_load` pulls new documents from Atlas and merges them int
 
 | Column | Type |
 |---|---|
-| `_id` | string |
-| `name` | string |
-| `phone` | long |
-| `address` | string |
-| `card` | string |
-| `card_month` | int |
-| `card_year` | int |
-| `card_cvv` | int (dummy value) |
-| `createdAt` | timestamp |
-| `updatedAt` | timestamp |
+| `_id` | string 
+| `name` | string 
+| `phone` | long 
+| `address` | string 
+| `card` | string 
+| `card_month` | int 
+| `card_year` | int 
+| `card_cvv` | int (dummy value) 
+| `createdAt` | timestamp 
+| `updatedAt` | timestamp 
 
 ### Scheduling
 
