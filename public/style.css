@@ -319,6 +319,16 @@ label {
   cursor: wait;
 }
 
+.demoNotice {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #7a4b00;
+  background-color: #fff6e0;
+  border-left: 3px solid #e0a100;
+}
+
 .orderSummary {
   margin: 0 0 10px;
   font-weight: 700;
