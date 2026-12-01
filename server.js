@@ -23,13 +23,13 @@ app.post('/post', async (req, res) => {
   }
 })
 
-const mongoUri = new URL(process.env.MONGO_URI)
-mongoUri.username = 'appuser'
-mongoUri.password = process.env.ATLAS_USER_PASS
-
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('MongoDB connection error:', err.message))
+if (process.env.MONGO_URI) {
+  mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log('MongoDB connected'))
+    .catch(err => console.error('MongoDB connection error:', err.message))
+} else {
+  console.warn('MONGO_URI is not set; order submissions will fail until it is configured.')
+}
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => console.log(`server started on ${PORT}`))
