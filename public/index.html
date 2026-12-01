@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Merriweather+Sans&family=Montserrat&family=Sacramento&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="products.xml"></script>
   <title>SneakerHead</title>
 </head>
 <body> 
@@ -15,10 +14,10 @@
               <img src="Images/sneaker logo-modified.png" width="50" height="40" alt="logo">
           </div>
           <div class="navItem">
-              <div class="search">
-                  <input type="text" placeholder="Search..." class="searchInput">
-                  <img src="Images/img.png" width="20" height="20" alt="search_icon"class="searchIcon">
-              </div>
+              <form class="search" role="search">
+                  <input type="search" placeholder="Search..." class="searchInput" aria-label="Search shoes">
+                  <img src="Images/img.png" width="20" height="20" alt="" class="searchIcon">
+              </form>
           </div>
           <div class="navItem">
               <span class="limitedOffer">Limited Offer!</span>
@@ -38,7 +37,7 @@
             <img src="Images/air.png" alt="" class="sliderImg">
             <div class="sliderBg"></div>
             <h1 class="sliderTitle">AIR FORCE</br> NEW</br> SEASON</h1>
-            <h2 class="sliderPrice">500$</h2>
+            <h2 class="sliderPrice">$500</h2>
             <a href="#product">
                 <button class="buyButton">BUY NOW!</button>
             </a>
@@ -47,7 +46,7 @@
             <img src="Images/jordan.png" alt="" class="sliderImg">
             <div class="sliderBg"></div>
             <h1 class="sliderTitle">AIR JORDAN</br> NEW</br> SEASON</h1>
-            <h2 class="sliderPrice">600$</h2>
+            <h2 class="sliderPrice">$600</h2>
             <a href="#product">
                 <button class="buyButton">BUY NOW!</button>
             </a>
@@ -90,7 +89,7 @@
 <div class="feature">
     <img class="featureIcon" src="Images/return.png" alt="">
     <span class="featureTitle">30 DAYS RETURN</span>
-    <span class="featureDesc">No question return and easy refund in 14 days.</span>
+    <span class="featureDesc">No question return and easy refund in 30 days.</span>
 </div>
 <div class="feature">
     <img class="featureIcon" src="Images/gift.png" alt="">
@@ -112,44 +111,46 @@
         <p class="productDesc">Lorem ipsum dolor sit amet consectetur impal adipisicing elit. Alias assumenda
             dolorum
             doloremque sapiente aliquid aperiam.</p>
-        <div class="colors">
-            <div class="color"></div>
-            <div class="color"></div>
+        <div class="colors" role="radiogroup" aria-label="Color">
+            <button type="button" class="color selected" role="radio" aria-checked="true" aria-label="black"></button>
+            <button type="button" class="color" role="radio" aria-checked="false" aria-label="darkblue"></button>
         </div>
-        <div class="sizes">
-            <div class="size">42</div>
-            <div class="size">43</div>
-            <div class="size">44</div>
+        <div class="sizes" role="radiogroup" aria-label="Size">
+            <button type="button" class="size" role="radio" aria-checked="false">42</button>
+            <button type="button" class="size" role="radio" aria-checked="false">43</button>
+            <button type="button" class="size" role="radio" aria-checked="false">44</button>
         </div>
-        <button class="productButton">BUY NOW!</button>
+        <p class="productMessage" role="alert"></p>
+        <button type="button" class="productButton">BUY NOW!</button>
     </div>
-    
-    <form action="/post" method="post">
 
-    
-    <div class="payment">
-        <h1 class="payTitle">Personal Information</h1>
-        <label>Name and Surname</label>
-        <input type="text" placeholder="Tanish waghule" class="payInput" name="name">
-        <label>Phone Number</label>
-        <input type="text" placeholder="+91 9555623880" class="payInput" name="phone">
-        <label>Address</label>
-        <input type="text" placeholder="Enter your address" class="payInput" name="address">
+    <form class="payment" action="/post" method="post" aria-labelledby="payTitle">
+        <h1 class="payTitle" id="payTitle">Personal Information</h1>
+        <p class="orderSummary"></p>
+        <input type="hidden" name="product">
+        <input type="hidden" name="color">
+        <input type="hidden" name="size">
+        <label for="payName">Name and Surname</label>
+        <input id="payName" type="text" placeholder="Tanish waghule" class="payInput" name="name" autocomplete="name" required minlength="2" maxlength="50">
+        <label for="payPhone">Phone Number</label>
+        <input id="payPhone" type="tel" placeholder="9555623880" class="payInput" name="phone" autocomplete="tel" required pattern="(\+?91[\s\-]?)?0?\d{5}[\s\-]?\d{5}" title="10-digit phone number, optionally starting with +91">
+        <label for="payAddress">Address</label>
+        <input id="payAddress" type="text" placeholder="Enter your address" class="payInput" name="address" autocomplete="street-address" required minlength="5" maxlength="100">
         <h1 class="payTitle">Card Information</h1>
         <div class="cardIcons">
-            <img src="Images/visa.png" width="40" alt="" class="cardIcon">
-            <img src="Images/master.png" alt="" width="40" class="cardIcon">
+            <img src="Images/visa.png" width="40" alt="Visa" class="cardIcon">
+            <img src="Images/master.png" alt="Mastercard" width="40" class="cardIcon">
         </div>
-        <input type="password" class="payInput" placeholder="Card Number" name="card">
+        <input type="password" class="payInput" placeholder="Card Number" name="card" aria-label="Card number" autocomplete="cc-number" inputmode="numeric" required pattern="[\d\s]{12,23}" title="12 to 19 digits">
         <div class="cardInfo">
-            <input type="text" placeholder="mm" class="payInput sm" name="card_month">
-            <input type="text" placeholder="yyyy" class="payInput sm" name="card_year">
-            <input type="text" placeholder="cvv" class="payInput sm" name="card_cvv">
+            <input type="text" placeholder="mm" class="payInput sm" name="card_month" aria-label="Expiry month" autocomplete="cc-exp-month" inputmode="numeric" required pattern="0?[1-9]|1[0-2]" maxlength="2" title="Month from 01 to 12">
+            <input type="text" placeholder="yyyy" class="payInput sm" name="card_year" aria-label="Expiry year" autocomplete="cc-exp-year" inputmode="numeric" required pattern="\d{4}" maxlength="4" title="4-digit year">
+            <input type="password" placeholder="cvv" class="payInput sm" name="card_cvv" aria-label="CVV" autocomplete="cc-csc" inputmode="numeric" required pattern="\d{3,4}" maxlength="4" title="3 or 4 digits">
         </div>
-        <button class="payButton">Checkout!</button>
-        <span class="close">X</span>
-    </div>
-</form>
+        <p class="payMessage" role="status" aria-live="polite"></p>
+        <button type="submit" class="payButton">Checkout!</button>
+        <button type="button" class="close" aria-label="Close checkout">X</button>
+    </form>
 </div>
     
 <script src="./app.js"></script>
