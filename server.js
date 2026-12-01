@@ -1,5 +1,5 @@
 require('dns').setServers(['8.8.8.8', '8.8.4.4'])
-require('dotenv').config()
+require('dotenv').config({ path: ['.env.development.local', '.env'], quiet: true })
 const express = require('express')
 const mongoose = require('mongoose')
 const path = require('path')
@@ -23,8 +23,13 @@ app.post('/post', async (req, res) => {
   }
 })
 
-if (process.env.MONGO_URI) {
-  mongoose.connect(process.env.MONGO_URI)
+mongoose.set('bufferCommands', false)
+
+// The value was saved with the key pasted in front of it ("MONGO_URI=mongodb+srv://...").
+const mongoUri = (process.env.MONGO_URI || '').trim().replace(/^MONGO_URI=/, '')
+
+if (mongoUri) {
+  mongoose.connect(mongoUri)
     .then(() => console.log('MongoDB connected'))
     .catch(err => console.error('MongoDB connection error:', err.message))
 } else {
