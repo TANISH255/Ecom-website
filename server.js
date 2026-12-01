@@ -14,27 +14,45 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'))
 })
 
-app.post('/post', async (req, res) => {
-  try {
-    await userModel.create(req.body)
-    res.send({ status: 'success' })
-  } catch (err) {
-    res.send({ error: err.message })
-  }
-})
-
 mongoose.set('bufferCommands', false)
 
 // The value was saved with the key pasted in front of it ("MONGO_URI=mongodb+srv://...").
 const mongoUri = (process.env.MONGO_URI || '').trim().replace(/^MONGO_URI=/, '')
 
-if (mongoUri) {
-  mongoose.connect(mongoUri)
-    .then(() => console.log('MongoDB connected'))
-    .catch(err => console.error('MongoDB connection error:', err.message))
-} else {
-  console.warn('MONGO_URI is not set; order submissions will fail until it is configured.')
+// Serverless instances can receive a request before the connection is open, so every
+// request awaits one shared connection attempt; a failed attempt is retried next time.
+let connectionPromise = null
+function connectToDatabase() {
+  if (mongoose.connection.readyState === 1) return Promise.resolve()
+  if (!mongoUri) return Promise.reject(new Error('MONGO_URI is not set'))
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(mongoUri, { serverSelectionTimeoutMS: 8000 })
+      .then(() => console.log('MongoDB connected'))
+      .catch(err => {
+        connectionPromise = null
+        throw err
+      })
+  }
+  return connectionPromise
 }
 
-const PORT = process.env.PORT || 3000
-app.listen(PORT, () => console.log(`server started on ${PORT}`))
+app.post('/post', async (req, res) => {
+  try {
+    await connectToDatabase()
+    await userModel.create(req.body)
+    res.send({ status: 'success' })
+  } catch (err) {
+    console.error('Order submission failed:', err.message)
+    res.status(500).send({ error: err.message })
+  }
+})
+
+connectToDatabase().catch(err => console.error('MongoDB connection error:', err.message))
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000
+  app.listen(PORT, () => console.log(`server started on ${PORT}`))
+}
+
+module.exports = app
